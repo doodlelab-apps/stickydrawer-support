@@ -42,7 +42,7 @@
     </nav>
     <section id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1">
       <h2 id="contact-title">Send a message</h2>
-      <form action="https://formsubmit.co/stickydrawer.doodlelab.support@gmail.com" method="post">
+      <form action="https://formsubmit.co/stickydrawer.doodlelab.support@gmail.com" method="post" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="[StickyDrawer Support] New inquiry">
         <input type="hidden" name="_url" value="https://doodlelab-apps.github.io/stickydrawer-support/">
         <div class="field">
@@ -62,9 +62,14 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="6" maxlength="4000" required></textarea>
         </div>
+        <div class="field full-width">
+          <label for="attachment">Screenshot (optional)</label>
+          <input id="attachment" name="attachment" type="file" accept="image/png,image/jpeg" aria-describedby="attachment-hint">
+          <p id="attachment-hint" class="field-hint">PNG or JPEG, up to 10 MB. Crop or blur private information before attaching a screenshot.</p>
+        </div>
         <div class="form-actions full-width">
           <button class="contact-button" type="submit">Send message</button>
-          <p>FormSubmit processes your email address and message so we can reply. <a href="https://formsubmit.co/privacy.pdf">FormSubmit privacy policy</a></p>
+          <p>FormSubmit processes your email address, message, and any attachment to deliver your inquiry. <a href="https://formsubmit.co/privacy.pdf">FormSubmit privacy policy</a></p>
         </div>
       </form>
       <p class="direct-email">You can also email <a href="mailto:stickydrawer.doodlelab.support@gmail.com">stickydrawer.doodlelab.support@gmail.com</a>.</p>
@@ -74,6 +79,24 @@
     const topic = document.querySelector('#topic');
     document.querySelectorAll('[data-topic]').forEach(link => {
       link.addEventListener('click', () => { topic.value = link.dataset.topic; });
+    });
+
+    const attachment = document.querySelector('#attachment');
+    const maxAttachmentBytes = 10_000_000;
+    const screenshotTypes = new Set(attachment.accept.split(','));
+
+    attachment.addEventListener('change', () => {
+      const [file] = attachment.files;
+      let error = '';
+
+      if (file && !screenshotTypes.has(file.type)) {
+        error = 'Choose a PNG or JPEG screenshot.';
+      } else if (file && file.size > maxAttachmentBytes) {
+        error = 'Choose a screenshot that is 10 MB or smaller.';
+      }
+
+      attachment.setCustomValidity(error);
+      if (error) attachment.reportValidity();
     });
   </script>
 </body>
