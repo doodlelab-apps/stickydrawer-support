@@ -44,29 +44,21 @@ h1 {
   color: #dae7dc;
 }
 
-.email-button {
+.contact-button {
   display: inline-block;
   padding: 12px 18px;
+  border: 0;
   border-radius: 9px;
   color: #25382e;
   background: #fff0bd;
+  font: inherit;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.email-button:hover {
+.contact-button:hover {
   background: #fff7db;
-}
-
-.email-address {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 15px;
-  color: #e5eee6;
-  font-size: 0.875rem;
-  text-underline-offset: 0.22em;
-  overflow-wrap: anywhere;
 }
 
 .app-icon {
@@ -125,6 +117,87 @@ h1 {
   outline-color: #fff0bd;
 }
 
+.contact {
+  padding: clamp(22px, 4vw, 36px);
+  margin-top: 16px;
+  border: 1px solid #cbd9ce;
+  border-radius: 18px;
+  background: #fff;
+  scroll-margin-top: 16px;
+}
+
+.contact h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.contact form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 650;
+}
+
+.field input, .field select, .field textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #a8b9ac;
+  border-radius: 8px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, #46584d 50%),
+    linear-gradient(135deg, #46584d 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.form-actions p, .direct-email {
+  margin: 0;
+  color: #46584d;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.contact a {
+  color: #365f48;
+  overflow-wrap: anywhere;
+}
+
+.direct-email {
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 1px solid #dce6dd;
+}
+
 @media (max-width: 660px) {
   .support {
     width: calc(100% - 32px);
@@ -142,7 +215,7 @@ h1 {
     margin-left: -5px;
   }
 
-  .topics ul {
+  .topics ul, .contact form {
     grid-template-columns: 1fr;
   }
 }

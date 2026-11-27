@@ -14,33 +14,67 @@
       <div class="hero-copy">
         <h1>StickyDrawer Support</h1>
         <p>Get help with StickyDrawer for Mac.</p>
-        <a class="email-button" href="mailto:stickydrawer.doodlelab.support@gmail.com?subject=%5BStickyDrawer%5D%20Support">Email support</a>
-        <a class="email-address" href="mailto:stickydrawer.doodlelab.support@gmail.com">stickydrawer.doodlelab.support@gmail.com</a>
+        <a class="contact-button" href="#contact">Contact support</a>
       </div>
       <img class="app-icon" src="app-icon.png" width="164" height="164" alt="">
     </header>
     <nav class="topics" aria-label="Contact topics">
       <ul>
         <li>
-          <a href="mailto:stickydrawer.doodlelab.support@gmail.com?subject=%5BStickyDrawer%5D%20Bug%20report&amp;body=StickyDrawer%20version%0D%0A%0D%0AmacOS%20version%0D%0A%0D%0AWhat%20happened%3F%0D%0A%0D%0ASteps%20to%20reproduce%0D%0A">
+          <a href="#contact" data-topic="Bug report">
             <strong>Report a bug</strong>
             <span>Include your app and macOS versions and the steps that led to the problem.</span>
           </a>
         </li>
         <li>
-          <a href="mailto:stickydrawer.doodlelab.support@gmail.com?subject=%5BStickyDrawer%5D%20Feature%20request&amp;body=What%20would%20you%20like%20to%20do%20in%20StickyDrawer%3F%0D%0A">
+          <a href="#contact" data-topic="Feature request">
             <strong>Suggest a feature</strong>
             <span>Tell us what you’d like to do in StickyDrawer.</span>
           </a>
         </li>
         <li>
-          <a href="mailto:stickydrawer.doodlelab.support@gmail.com?subject=%5BStickyDrawer%5D%20Question">
+          <a href="#contact" data-topic="General question">
             <strong>Ask a question</strong>
             <span>Tell us what you’re trying to do and where you got stuck.</span>
           </a>
         </li>
       </ul>
     </nav>
+    <section id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1">
+      <h2 id="contact-title">Send a message</h2>
+      <form action="https://formsubmit.co/stickydrawer.doodlelab.support@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="[StickyDrawer Support] New inquiry">
+        <input type="hidden" name="_url" value="https://doodlelab-apps.github.io/stickydrawer-support/">
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Bug report</option>
+            <option>Feature request</option>
+            <option>General question</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="field full-width">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" maxlength="4000" required></textarea>
+        </div>
+        <div class="form-actions full-width">
+          <button class="contact-button" type="submit">Send message</button>
+          <p>FormSubmit processes your email address and message so we can reply. <a href="https://formsubmit.co/privacy.pdf">FormSubmit privacy policy</a></p>
+        </div>
+      </form>
+      <p class="direct-email">You can also email <a href="mailto:stickydrawer.doodlelab.support@gmail.com">stickydrawer.doodlelab.support@gmail.com</a>.</p>
+    </section>
   </main>
+  <script>
+    const topic = document.querySelector('#topic');
+    document.querySelectorAll('[data-topic]').forEach(link => {
+      link.addEventListener('click', () => { topic.value = link.dataset.topic; });
+    });
+  </script>
 </body>
 </html>
