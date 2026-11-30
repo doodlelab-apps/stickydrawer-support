@@ -196,6 +196,26 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.policy {
+  line-height: 1.6;
+}
+
+.policy h2 {
+  margin-top: 1.5em;
+}
+
+.policy code {
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  margin-top: 24px;
+}
+
+.site-footer a {
+  color: #365f48;
+}
+
 @media (max-width: 660px) {
   .support {
     width: calc(100% - 32px);
